@@ -207,6 +207,14 @@
 - Join our [Discord](https://tgf.click/discord) for help
 - Submit bug reports with logs
 
+## ☕ Donate
+
+Auto-Fullscreener is free and open source. If it saves you time, you can support further development:
+
+- [Ko-fi](https://ko-fi.com/thegeekfreaks)
+- [PayPal](https://thegeekfreaks.de/spenden-2/)
+- [YouTube channel membership](https://www.youtube.com/channel/UCFWYwf9rNEnL3mmNSNXSL3Q/join)
+
 ## 📄 License
 
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
