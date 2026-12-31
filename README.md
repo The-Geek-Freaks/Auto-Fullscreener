@@ -1,10 +1,11 @@
 <div align="center">
   <h1>🎥 Auto-Fullscreener</h1>
-  <p>A powerful OBS Studio script for automated multi-monitor projector management.</p>
-  <p>Perfect for streamers, content creators, and professional broadcasters.</p>
+  <p>An OBS Studio script that opens a fullscreen projector on the display you choose: when OBS starts, with a hotkey or with a button.</p>
+  <p>One Python file, no extra packages.</p>
 
-  ![Downloads](https://img.shields.io/github/downloads/The-Geek-Freaks/OBS-Auto-Fullscreener/total)
-  ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+  ![Downloads](https://img.shields.io/github/downloads/The-Geek-Freaks/Auto-Fullscreener/total)
+  ![Version](https://img.shields.io/badge/Version-2.0.0-blue)
+  [![Tests](https://github.com/The-Geek-Freaks/Auto-Fullscreener/actions/workflows/tests.yml/badge.svg)](https://github.com/The-Geek-Freaks/Auto-Fullscreener/actions/workflows/tests.yml)
   ![Python](https://img.shields.io/badge/python-3.9+-green.svg)
   ![OBS](https://img.shields.io/badge/OBS-30.0+-purple.svg)
   ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
@@ -16,196 +17,108 @@
 
 <div align="center">
   <img src="Auto Fullscreener.png" alt="OBS Auto Fullscreener Interface" width="800"/>
+  <p><i>Screenshot of 1.0; version 2.0 adds more projector types</i></p>
 </div>
 
+> **Version 2.0.0 fixes "No module named 'Auto'"** ([#1](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues/1)). The file of 1.0 was called `Auto.Fullscreener.py`, and OBS cannot load a Python script with a dot in its name. The file is now `auto_fullscreener.py`; see [Upgrading from 1.0](#-upgrading-from-10).
+
+> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 was rewritten with substantial assistance from Anthropic Claude (the script, the tests in `dev/` and this documentation). Every release is checked by the automated tests described under [Development](#-development), which run the script inside a real OBS Studio on Linux and Windows. Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
+
 ## 📑 Table of Contents
-- [✨ Key Features](#-key-features)
-- [🎯 Use Cases](#-use-cases)
+- [✨ Features](#-features)
 - [💻 Installation](#-installation)
-- [🛠️ Configuration](#️-configuration)
-- [🎮 Usage](#-usage)
+- [🛠️ Settings](#️-settings)
+- [⌨️ Hotkey](#️-hotkey)
+- [⬆️ Upgrading from 1.0](#-upgrading-from-10)
 - [🔧 Troubleshooting](#-troubleshooting)
+- [🧪 Development](#-development)
 - [📄 License](#-license)
 
-## ✨ Key Features
+## ✨ Features
 
-### 🖥️ Advanced Monitor Support
-- **Multi-Monitor Detection**: 
-  - Automatic detection of all connected displays
-  - Support for multiple graphics cards
-  - USB monitor compatibility
-  - Resolution and position information
-- **Smart Monitor Selection**:
-  - Primary monitor identification
-  - Detailed monitor information
-  - Test projection feature
-  - Monitor position awareness
+- **Opens a fullscreen projector for you**: the preview, the program output, a scene, a single source or the multiview.
+- **On the display you choose**: displays are listed with resolution and position, numbered like the display list in the OBS menu *Fullscreen Projector*.
+- **When OBS starts**: once, after OBS has finished loading, with an adjustable delay for displays that wake up slowly.
+- **With a hotkey or a button**, whenever you need it.
+- **Test image**: shows the name of the selected display on that display for three seconds, so you know you picked the right one.
+- **No extra Python packages**: displays are read through the operating system (1.0 needed `pywin32`).
+- **English and German**: the interface follows the language of OBS.
 
-### 🎬 Flexible Projection Options
-- **Multiple Projection Modes**:
-  - Preview projector
-  - Scene projector
-  - Dynamic scene selection
-  - Real-time scene switching
-- **Automated Control**:
-  - Auto-start with OBS
-  - Configurable startup delay
-  - Hotkey support
-  - Scene refresh functionality
-
-### ⚙️ Professional Features
-- **Reliability**:
-  - Crash protection
-  - Resource cleanup
-  - Error logging
-  - Automatic recovery
-- **User Experience**:
-  - Intuitive settings interface
-  - Grouped configuration options
-
-
-## 🎯 Use Cases
-
-### Streaming Setup
-- Project your stream preview on a secondary monitor
-- Display different scenes on multiple monitors
-- Quick switching between preview and scene modes
-- Professional multi-display management
-
-### Event Production
-- Control multiple display outputs
-- Dedicated preview monitors
-- Scene distribution across displays
-- Automated display management
-
-### Content Creation
-- Multi-monitor recording setup
-- Preview while recording
-- Flexible scene distribution
-- Automated display configuration
+Typical uses: a confidence monitor in a studio, a projector or LED wall at an event, a second screen for the preview, a streaming PC that should come up ready after a reboot.
 
 ## 💻 Installation
 
-1. Download the latest release from the releases page
-2. Place the script in your OBS scripts folder:
+1. OBS needs a Python installation for Python scripts. If **Tools → Scripts → Python Settings** shows no path yet, install Python 3 (64 bit, [python.org](https://www.python.org/downloads/)) and enter its folder there. On Linux, OBS uses the Python of the system.
+2. Download `auto_fullscreener.py` from the [latest release](https://github.com/The-Geek-Freaks/Auto-Fullscreener/releases/latest). Keep the file name: OBS cannot load Python scripts with a dot or a space in the name.
+3. Put it anywhere you like, for example into the OBS scripts folder:
    - Windows: `%APPDATA%\obs-studio\scripts`
    - macOS: `~/Library/Application Support/obs-studio/scripts`
    - Linux: `~/.config/obs-studio/scripts`
-3. In OBS Studio:
-   - Go to Tools → Scripts
-   - Click the + button
-   - Select the downloaded script
-   - Configure your settings
+4. In OBS Studio open **Tools → Scripts**, click **+** and select `auto_fullscreener.py`. The settings appear on the right.
 
-### Platform-Specific Requirements
+Scripts belong to a scene collection. If you use several scene collections, add the script to each one that should open a projector.
 
-#### Windows
-- Python 3.9 or higher
-- Windows 10/11
+## 🛠️ Settings
 
-#### macOS
-- Python 3.9 or higher
-- macOS 11.0 (Big Sur) or higher
-- XCode Command Line Tools (for Python)
+| Setting | What it does |
+|---|---|
+| Open the projector when OBS starts | Opens the projector once after OBS has finished loading. |
+| Delay after start (seconds) | Time to wait after OBS has finished loading (0 to 3600). |
+| Display | The display for the projector. *Display 1* is the primary display. |
+| Show test image on this display (3 s) | Shows the display name fullscreen on the selected display and closes it again. |
+| Show | Preview, Program (the output in Studio Mode), a scene, a source or the multiview. |
+| Scene / Source | Which scene or source to show (only for those two types). |
+| Refresh lists | Reads displays, scenes and sources again, for example after plugging in a display. |
+| Open projector now | Opens the projector at once. |
 
-#### Linux
-- Python 3.9 or higher
-- X11 or Wayland
-- Required packages:
-  ```bash
-  # Ubuntu/Debian
-  sudo apt-get install python3-pip python3-tk
-  
-  # Fedora
-  sudo dnf install python3-pip python3-tkinter
-  
-  # Arch Linux
-  sudo pacman -S python-pip python-tk
-  ```
+A projector is closed with **Esc** or a right click on it. OBS offers scripts no way to close a projector, so the script can open but not close or toggle one.
 
-## 🛠️ Configuration
+If OBS restores projectors on its own (**Settings → General → Projectors → Save projectors on exit**), switch that off or leave *Open the projector when OBS starts* off; otherwise two projectors open.
 
-### Basic Settings
-1. **Startup Options**:
-   - Enable/disable automatic start
-   - Set startup delay time
-   - Configure default behavior
+## ⌨️ Hotkey
 
-2. **Display Options**:
-   - Select target monitor
-   - Test monitor configuration
-   - View monitor details
+Under **Settings → Hotkeys** assign a key to **Auto Fullscreener: open projector**. Each press opens the configured projector.
 
-3. **Projector Options**:
-   - Choose projection mode
-   - Select scene (if applicable)
-   - Configure refresh behavior
+## ⬆️ Upgrading from 1.0
 
-### Advanced Features
-- **Hotkey Configuration**:
-  1. Go to Settings → Hotkeys
-  2. Find "Start Projector" under Scripts
-  3. Set your preferred key combination
+1. In **Tools → Scripts** remove the old script (`Auto Fullscreener.py` or `Auto.Fullscreener.py`) and add `auto_fullscreener.py`.
+2. Set your options again. OBS stores script settings per file, so the settings of the old file are not taken over.
+3. Assign the hotkey again under **Settings → Hotkeys**.
 
-## 🎮 Usage
+What behaves differently:
 
-1. **Quick Start**:
-   - Select your target monitor
-   - Choose projection mode
-   - Click "Test" to verify
-   - Apply settings
+- **The projector opens only when OBS starts.** Version 1.0 also opened one ten seconds after every change of a setting and after every switch of the scene collection.
+- **The hotkey works.** In 1.0 it raised an error on every key press.
+- **The test image closes by itself and leaves nothing behind.** Version 1.0 left a scene "OBS Projector Test" in the scene list on every test. You can delete those scenes.
+- **No log file** is written into the OBS folder any more; messages go to the script log of OBS.
 
-2. **Automated Setup**:
-   - Enable "Start with OBS"
-   - Set appropriate delay
-   - Configure projection options
-   - Restart OBS to activate
+The full list is in the [changelog](CHANGELOG.md).
 
 ## 🔧 Troubleshooting
 
-### Common Issues
-1. **Monitor Not Detected**:
-   - Ensure monitor is connected
-   - Try reconnecting the display
-   - Check display settings:
-     - Windows: Windows display settings
-     - macOS: System Settings → Displays
-     - Linux: Check display settings in your desktop environment
+- **"No module named 'Auto'"**: that is the file of 1.0. Use `auto_fullscreener.py`.
+- **The script does not load at all**: check **Tools → Scripts → Python Settings**. OBS needs a 64-bit Python 3 whose version it supports; the script log shows the reason.
+- **The display list shows only numbers**: the displays could not be read (for example on a Wayland session without `xrandr`). The numbers still work; they are the same as in the OBS menu *Fullscreen Projector*.
+- **Nothing opens**: open **Tools → Scripts → Script Log**. The script writes there what it opened, or why not (no scene selected, display not connected).
+- **macOS**: display detection uses CoreGraphics and has not been tested on a Mac yet. If the list is wrong, the numbers from the OBS menu still work; please [open an issue](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
+- **Help**: [Discord](https://tgf.click/discord) or the [issue tracker](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
 
-2. **Projection Issues**:
-   - Verify monitor selection
-   - Check OBS Studio version
-   - Ensure sufficient system resources
-   - For Linux: Verify X11/Wayland compatibility
+## 🧪 Development
 
-3. **Performance Problems**:
-   - Lower projection resolution
-   - Update graphics drivers
-   - Check system resources
-   - For macOS: Check Energy Saver settings
-   - For Linux: Verify compositor settings
+Everything in `dev/` is for development only; users need just `auto_fullscreener.py`.
 
-### Platform-Specific Solutions
+```bash
+# offline tests with a fake obspython module
+python dev/tests/test_script.py
 
-#### Windows
-- Update Windows display drivers
-- Check Windows HDR settings
-- Verify Windows scaling settings
+# the script inside a real, headless OBS Studio (Docker)
+docker build -t obs-rig dev/rig
+docker run --rm -e RIG_SCRIPTS=auto_fullscreener.py \
+  -e RIG_SCRIPT_SETTINGS='{"auto_fullscreener.py": {"start_with_obs": true, "startup_seconds": 1}}' \
+  -v "$PWD":/work obs-rig dev/tests/obs_live_check.py
+```
 
-#### macOS
-- Check System Integrity Protection (SIP) settings
-- Verify screen recording permissions
-- Update macOS and OBS to latest versions
-
-#### Linux
-- Check display server (X11/Wayland) compatibility
-- Verify desktop environment permissions
-- Update graphics drivers and compositor
-
-### Support
-- Check the [Issues](https://github.com/The-Geek-Freaks/OBS-Auto-Fullscreener/issues) page
-- Join our [Discord](https://tgf.click/discord) for help
-- Submit bug reports with logs
+The live check starts OBS with the script set to open a projector and then looks at the windows OBS really opened: after start-up, after the hotkey, for every projector type and for the test image. [GitHub Actions](https://github.com/The-Geek-Freaks/Auto-Fullscreener/actions/workflows/tests.yml) runs it on Linux and, with a portable OBS, on Windows for every push.
 
 ## ☕ Donate
 
@@ -222,10 +135,10 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 ---
 
 <div align="center">
-  <p> TheGeekFreaks 2025</p>
+  <p> TheGeekFreaks &copy; 2025-2026</p>
   <p>
-    <a href="https://tgf.click/discord">Discord</a> •
-    <a href="https://github.com/The-Geek-Freaks">GitHub</a> •
+    <a href="https://tgf.click/discord">Discord</a> &bull;
+    <a href="https://github.com/The-Geek-Freaks">GitHub</a> &bull;
     <a href="https://www.youtube.com/TheGeekFreaks">YouTube</a>
   </p>
 </div>
