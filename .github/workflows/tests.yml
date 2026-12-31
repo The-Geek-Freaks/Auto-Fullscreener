@@ -46,4 +46,4 @@ jobs:
       - name: Live check in OBS Studio
         env:
           RIG_SCRIPT_SETTINGS: '{"auto_fullscreener.py": {"start_with_obs": true, "startup_seconds": 1}}'
-        run: python dev/rig/run_windows.py --obs obs-portable --scripts auto_fullscreener.py dev/tests/obs_live_check.py
+        run: python dev/rig/run_desktop.py --obs obs-portable --scripts auto_fullscreener.py dev/tests/obs_live_check.py
