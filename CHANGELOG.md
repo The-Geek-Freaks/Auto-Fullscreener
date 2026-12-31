@@ -25,7 +25,7 @@ The script was rewritten and renamed to `auto_fullscreener.py`. OBS stores scrip
 
 ### Known limits
 - OBS offers scripts no way to close a projector, so the hotkey opens one but cannot toggle it.
-- Display detection on macOS has not been tested on a Mac yet.
+- On macOS only the display detection is tested (on a test machine with one display); the script running inside OBS on a Mac has not been tried yet.
 
 ## [1.0] - 2025-01-22
 

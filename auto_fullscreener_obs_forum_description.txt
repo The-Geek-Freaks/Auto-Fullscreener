@@ -1,0 +1,67 @@
+[CENTER][SIZE=7][COLOR=#B795F3]AUTO-FULLSCREENER[/COLOR][/SIZE]
+[SIZE=5][COLOR=#9370DB]Opens a Fullscreen Projector for You[/COLOR][/SIZE]
+[/CENTER]
+
+[HR][/HR]
+
+[CENTER][SIZE=4][COLOR=#A088E0][B]WHEN OBS STARTS, WITH A HOTKEY OR WITH A BUTTON – ONE PYTHON SCRIPT, NO EXTRA PACKAGES[/B][/COLOR][/SIZE][/CENTER]
+
+[SIZE=5][B][COLOR=#9370DB]Description[/COLOR][/B][/SIZE]
+[QUOTE]
+[COLOR=#8A6BBE][SIZE=4]Auto-Fullscreener opens a fullscreen projector on the display you choose: the preview, the program output, a scene, a single source or the multiview. It does that once when OBS has started, on a hotkey, or when you press a button. Made for confidence monitors, projectors and LED walls at events, and streaming PCs that should come up ready after a reboot.[/SIZE][/COLOR]
+[/QUOTE]
+
+[CENTER][IMG]https://raw.githubusercontent.com/The-Geek-Freaks/Auto-Fullscreener/refs/heads/main/Auto%20Fullscreener.png[/IMG][/CENTER]
+
+[B]Version 2.0.0 fixes "No module named 'Auto'".[/B] The file of 1.0 was called Auto.Fullscreener.py, and OBS cannot load a Python script with a dot in its name. The file is now auto_fullscreener.py. Remove the old script under Tools → Scripts, add the new file and set your options once more (OBS stores script settings per file).
+
+[B]Third-party notice:[/B] Auto-Fullscreener is an independent script for OBS Studio. It is not part of OBS Studio and is not developed by, affiliated with or endorsed by the OBS Project.
+
+[B]AI disclosure (per the Forum Resource and IP Policy):[/B] This script is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 was rewritten with substantial assistance from Anthropic Claude (the script, the tests and the documentation). Every release is checked by automated tests that run the script inside a real OBS Studio on Windows and Linux and look at the projector windows OBS opened; display detection is also tested on macOS. This description was drafted with AI assistance. Bug reports are welcome on the [URL='https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues']issue tracker[/URL].
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Features[/COLOR][/B][/SIZE]
+[LIST]
+[*][B]Five projector types:[/B] Preview, Program, Scene, Source, Multiview
+[*][B]Display list[/B] with resolution and position, numbered like the display list in the OBS menu "Fullscreen Projector"
+[*][B]Opens when OBS starts:[/B] once, after OBS has finished loading, with an adjustable delay
+[*][B]Hotkey[/B] "Auto Fullscreener: open projector" and a button "Open projector now"
+[*][B]Test image:[/B] shows the name of the selected display on that display for three seconds and closes again
+[*][B]No extra Python packages[/B] (1.0 needed pywin32)
+[*][B]English and German:[/B] the interface follows the language of OBS
+[/LIST]
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Installation & Usage[/COLOR][/B][/SIZE]
+[LIST=1]
+[*][B]Python:[/B] OBS needs a Python 3 installation for Python scripts (Tools → Scripts → Python Settings). On Linux, OBS uses the Python of the system
+[*][B]Download[/B] auto_fullscreener.py and add it under Tools → Scripts. Keep the file name
+[*][B]Choose[/B] the display and what to show, and tick "Open the projector when OBS starts" if you want that
+[*][B]Hotkey:[/B] assign a key under Settings → Hotkeys
+[/LIST]
+
+A projector is closed with Esc or a right click on it. OBS offers scripts no way to close a projector, so the script can open but not toggle one. If OBS restores projectors on its own (Settings → General → Projectors → Save projectors on exit), use only one of the two.
+
+[B]What else is new in 2.0.0:[/B] the hotkey works (in 1.0 it raised an error on every key press), the projector no longer opens after every change of a setting, the test image closes by itself and no longer leaves a scene "OBS Projector Test" behind, no log file in the OBS folder.
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Technical Details[/COLOR][/B][/SIZE]
+[TABLE]
+[TR]
+[TD][B]Languages[/B]
+[SIZE=2]English & German (follows OBS)[/SIZE][/TD]
+[TD][B]OBS[/B]
+[SIZE=2]30.0+ (tested with 32.2 and 33.1)[/SIZE][/TD]
+[TD][B]Python[/B]
+[SIZE=2]3.9+[/SIZE][/TD]
+[TD][B]Platforms[/B]
+[SIZE=2]Windows, Linux, macOS[/SIZE][/TD]
+[TD][B]License[/B]
+[SIZE=2]GPL-3.0[/SIZE][/TD]
+[/TR]
+[/TABLE]
+
+[CENTER][URL='https://github.com/The-Geek-Freaks/Auto-Fullscreener']GitHub[/URL] · [URL='https://github.com/The-Geek-Freaks/Auto-Fullscreener/blob/main/CHANGELOG.md']Changelog[/URL] · [URL='https://tgf.click/discord']Discord[/URL] · [URL='https://ko-fi.com/thegeekfreaks']Ko-fi[/URL][/CENTER]
