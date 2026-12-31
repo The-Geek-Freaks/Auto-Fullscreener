@@ -1,0 +1,5 @@
+# test and build leftovers
+__pycache__/
+*.pyc
+obs-dl/
+obs-portable/

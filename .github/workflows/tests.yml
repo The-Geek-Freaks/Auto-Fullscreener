@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux, OBS Studio on OpenGL
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the OBS test rig
+        run: docker build -t obs-rig dev/rig
+      - name: Offline tests
+        run: docker run --rm -v "$PWD":/work obs-rig --shell python3 dev/tests/test_script.py
+      - name: Live check in OBS Studio
+        env:
+          RIG_SCRIPT_SETTINGS: '{"auto_fullscreener.py": {"start_with_obs": true, "startup_seconds": 1}}'
+        run: docker run --rm -e RIG_SCRIPTS=auto_fullscreener.py -e RIG_SCRIPT_SETTINGS -v "$PWD":/work obs-rig dev/tests/obs_live_check.py
+
+  windows:
+    name: Windows, OBS Studio on Direct3D 11
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: pip install obsws-python pillow
+      - name: Offline tests
+        run: python dev/tests/test_script.py
+      - name: Get a portable OBS Studio
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo obsproject/obs-studio --pattern "OBS-Studio-*-Windows-x64.zip" --dir obs-dl
+          Expand-Archive (Get-ChildItem obs-dl\*.zip | Select-Object -First 1).FullName -DestinationPath obs-portable
+          New-Item obs-portable\portable_mode.txt -ItemType File | Out-Null
+      - name: Live check in OBS Studio
+        env:
+          RIG_SCRIPT_SETTINGS: '{"auto_fullscreener.py": {"start_with_obs": true, "startup_seconds": 1}}'
+        run: python dev/rig/run_windows.py --obs obs-portable --scripts auto_fullscreener.py dev/tests/obs_live_check.py
