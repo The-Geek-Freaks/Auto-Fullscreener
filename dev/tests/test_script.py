@@ -118,6 +118,10 @@ check(set(af.TEXTS["en"]) == set(af.TEXTS["de"]), "English and German texts have
 if platform.system() == "Windows":
     real = af._windows_displays()
     check(len(real) >= 1 and sum(d["primary"] for d in real) == 1 and all(d["width"] > 0 for d in real), "Windows displays via ctypes", real)
+if platform.system() == "Darwin":
+    real = af._mac_displays()
+    check(len(real) >= 1 and sum(d["primary"] for d in real) == 1 and all(d["width"] > 0 for d in real), "macOS displays via CoreGraphics", real)
+    print("macOS displays:", real)
 
 # -- loading ------------------------------------------------------------------------
 settings = Data(projector_start_hotkey=["old binding"])

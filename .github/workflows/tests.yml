@@ -47,3 +47,14 @@ jobs:
         env:
           RIG_SCRIPT_SETTINGS: '{"auto_fullscreener.py": {"start_with_obs": true, "startup_seconds": 1}}'
         run: python dev/rig/run_desktop.py --obs obs-portable --scripts auto_fullscreener.py dev/tests/obs_live_check.py
+
+  macos:
+    name: macOS, offline tests and display detection
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline tests
+        run: python dev/tests/test_script.py
