@@ -22,7 +22,7 @@
 
 > **Version 2.0.0 fixes "No module named 'Auto'"** ([#1](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues/1)). The file of 1.0 was called `Auto.Fullscreener.py`, and OBS cannot load a Python script with a dot in its name. The file is now `auto_fullscreener.py`; see [Upgrading from 1.0](#-upgrading-from-10).
 
-> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 was rewritten with substantial assistance from Anthropic Claude (the script, the tests in `dev/` and this documentation). Every release is checked by the automated tests described under [Development](#-development), which run the script inside a real OBS Studio on Linux and Windows and check the display detection on macOS. Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
+> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 is a rewrite, written by Anthropic Claude at the maintainer's request and direction: the script, the tests in `dev/`, the CI and this documentation. It was released on the basis of automated tests alone: the tests described under [Development](#-development) run the script inside a real OBS Studio on Linux and Windows on every push, on GitHub's virtual machines; on macOS only the offline tests run, which include the display detection. Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
 
 ## 📑 Table of Contents
 - [✨ Features](#-features)
@@ -100,7 +100,7 @@ The full list is in the [changelog](CHANGELOG.md).
 - **The script does not load at all**: check **Tools → Scripts → Python Settings**. OBS needs a 64-bit Python 3 whose version it supports; the script log shows the reason.
 - **The display list shows only numbers**: the displays could not be read (for example on a Wayland session without `xrandr`). The numbers still work; they are the same as in the OBS menu *Fullscreen Projector*.
 - **Nothing opens**: open **Tools → Scripts → Script Log**. The script writes there what it opened, or why not (no scene selected, display not connected).
-- **macOS**: display detection (CoreGraphics) is tested on a Mac test machine with one display. The script running inside OBS on a Mac has not been tried yet; if something is off there, the numbers from the OBS menu still work, and please [open an issue](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
+- **macOS**: display detection (CoreGraphics) is tested on a GitHub macOS runner with one display. The script running inside OBS on a Mac has not been tried yet; if something is off there, the numbers from the OBS menu still work, and please [open an issue](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
 - **Help**: [Discord](https://tgf.click/discord) or the [issue tracker](https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues).
 
 ## 🧪 Development

@@ -17,7 +17,7 @@
 
 [B]Third-party notice:[/B] Auto-Fullscreener is an independent script for OBS Studio. It is not part of OBS Studio and is not developed by, affiliated with or endorsed by the OBS Project.
 
-[B]AI disclosure (per the Forum Resource and IP Policy):[/B] This script is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 was rewritten with substantial assistance from Anthropic Claude (the script, the tests and the documentation). Every release is checked by automated tests that run the script inside a real OBS Studio on Windows and Linux and look at the projector windows OBS opened; display detection is also tested on macOS. This description was drafted with AI assistance. Bug reports are welcome on the [URL='https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues']issue tracker[/URL].
+[B]AI disclosure (per the Forum Resource and IP Policy):[/B] This script is built with AI coding assistants operated and directed by the maintainer. Version 2.0.0 is a rewrite, written by Anthropic Claude at the maintainer's request and direction: the script, the tests, the CI and the documentation. It was released on the basis of automated tests alone: they run the script inside a real OBS Studio on Linux and Windows on every push, on GitHub's virtual machines, and look at the projector windows OBS opened; on macOS only the offline tests run, which include the display detection. This description was written by the same AI assistant. Bug reports are welcome on the [URL='https://github.com/The-Geek-Freaks/Auto-Fullscreener/issues']issue tracker[/URL].
 
 [HR][/HR]
 
